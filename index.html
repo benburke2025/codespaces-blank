@@ -43,7 +43,7 @@
 					<div class="image-toggle-row">
 
 						<button type="button" id="toggleImage" class="btn btn--lg btn--row">Image swap</button>
-						<button type="button" class="btn btn--lg btn--row">Button 2</button>
+						<button type="button" class="btn btn--lg btn--row">Pokemon</button>
 						<button type="button" class="btn btn--lg btn--row">Button 3</button>
 						<button type="button" class="btn btn--lg btn--row">Button 4</button>
 						<button type="button" class="btn btn--lg btn--row">Button 5</button>
@@ -203,6 +203,7 @@
 	</main>
 
 	<script>
+
 		// Live clock
 		function showTime() {
 
@@ -295,6 +296,39 @@
 		updateHeaderImage();
 
 		document.getElementById("year").textContent = new Date().getFullYear();
+		
+		
+		// First API, button - fetch random Pokémon data and display it
+		const button2 = document.querySelector('.image-toggle-row .btn:nth-child(2)');
+		const pokemonDiv = document.createElement('div');
+		pokemonDiv.id = 'pokemon-display';
+		document.querySelector('.header-actions').appendChild(pokemonDiv);
+
+		button2.addEventListener('click', () => {
+
+			const randomId = Math.floor(Math.random() * 1010) + 1;
+			fetch(`https://pokeapi.co/api/v2/pokemon/${randomId}`)
+
+				.then(response => response.json())
+				.then(data => {
+
+					const name = data.name.charAt(0).toUpperCase() + data.name.slice(1);
+					const isShiny = Math.random() < 1/50; // 1/50 chance to use shiny variant
+					const image = isShiny ? data.sprites.front_shiny : data.sprites.front_default;
+					const stats = data.stats.map(stat => `${stat.stat.name}: ${stat.base_stat}`).join('<br>');
+					headerImageEl.style.backgroundImage = `url(${image})`;
+					pokemonDiv.innerHTML = `<h3>${name}${isShiny ? ' (Shiny)' : ''}</h3><div>${stats}</div>`;
+
+				})
+
+				.catch(error => {
+
+					pokemonDiv.innerHTML = 'Error loading Pokémon.';
+					console.error(error);
+
+				});
+
+		});
 
 	</script>
 	
