@@ -313,7 +313,7 @@
 				.then(data => {
 
 					const name = data.name.charAt(0).toUpperCase() + data.name.slice(1);
-					const isShiny = Math.random() < 1/50; // 1/50 chance to use shiny variant
+					const isShiny = Math.random() < 1/10; // 1/10 chance to use shiny variant
 					const image = isShiny ? data.sprites.front_shiny : data.sprites.front_default;
 					const stats = data.stats.map(stat => `${stat.stat.name}: ${stat.base_stat}`).join('<br>');
 					headerImageEl.style.backgroundImage = `url(${image})`;
@@ -329,6 +329,8 @@
 				});
 
 		});
+
+		// Second API, 
 
 	</script>
 	
